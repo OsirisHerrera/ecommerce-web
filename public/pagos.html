@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pagos</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="container">
+    <h1>Pagos</h1>
+    <div id="pagos-list"></div>
+</div>
+
+<script>
+const usuario_id = localStorage.getItem('usuario_id');
+
+async function cargarPagos() {
+    const res = await fetch(`/api/pagos/${usuario_id}`);
+    const pagos = await res.json();
+    const div = document.getElementById('pagos-list');
+    div.innerHTML = '';
+    pagos.forEach(p => {
+        const pTag = document.createElement('p');
+        pTag.textContent = `Pago #${p.id} - Monto: $${p.monto} - Método: ${p.metodo} - Estado: ${p.estado}`;
+        div.appendChild(pTag);
+    });
+}
+
+window.onload = cargarPagos;
+</script>
+</body>
+</html>

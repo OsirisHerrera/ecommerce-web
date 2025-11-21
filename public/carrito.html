@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carrito</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="container">
+    <h1>Carrito</h1>
+    <div id="carrito-list"></div>
+    <button onclick="window.location.href='productos.html'">Seguir Comprando</button>
+</div>
+
+<script>
+const usuario_id = localStorage.getItem('usuario_id');
+
+async function cargarCarrito() {
+    const res = await fetch(`/api/carrito/${usuario_id}`);
+    const carrito = await res.json();
+    const div = document.getElementById('carrito-list');
+    div.innerHTML = '';
+    carrito.forEach(item => {
+        const p = document.createElement('div');
+        p.innerHTML = `
+            ${item.nombre} - $${item.precio} x 
+            <input type="number" min="1" value="${item.cantidad}" id="cant-${item.carrito_id}" style="width:50px">
+            <button onclick="actualizar(${item.carrito_id})">Actualizar</button>
+            <button onclick="eliminar(${item.carrito_id})">Eliminar</button>
+        `;
+        div.appendChild(p);
+    });
+}
+
+async function actualizar(carrito_id) {
+    const cantidad = parseInt(document.getElementById(`cant-${carrito_id}`).value);
+    await fetch(`/api/carrito/${carrito_id}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ cantidad })
+    });
+    cargarCarrito();
+}
+
+async function eliminar(carrito_id) {
+    await fetch(`/api/carrito/${carrito_id}`, { method: 'DELETE' });
+    cargarCarrito();
+}
+
+window.onload = cargarCarrito;
+</script>
+</body>
+</html>

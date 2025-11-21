@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Órdenes</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="container">
+    <h1>Órdenes</h1>
+    <div id="ordenes-list"></div>
+</div>
+
+<script>
+const usuario_id = localStorage.getItem('usuario_id');
+
+async function cargarOrdenes() {
+    const res = await fetch(`/api/ordenes/${usuario_id}`);
+    const ordenes = await res.json();
+    const div = document.getElementById('ordenes-list');
+    div.innerHTML = '';
+    ordenes.forEach(o => {
+        const p = document.createElement('p');
+        p.textContent = `Orden #${o.id} - Total: $${o.total} - Estado: ${o.estado}`;
+        div.appendChild(p);
+    });
+}
+
+window.onload = cargarOrdenes;
+</script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+body { font-family: Arial, sans-serif; margin:0; padding:0; background: linear-gradient(135deg,#a0e9fd,#ffe066); }
+
+/* LOGIN */
+.login-wrapper{display:flex;justify-content:center;align-items:center;height:100vh;width:100%;}
+.login-box{background:#ffffffcc;padding:40px 30px;border-radius:20px;box-shadow:0 10px 25px rgba(0,0,0,0.2);width:380px;text-align:center;animation:fadeIn 1s ease;}
+.login-logo{width:120px;height:120px;border-radius:50%;object-fit:cover;margin:0 auto 20px auto;box-shadow:0 5px 15px rgba(0,0,0,0.2);}
+.login-box h2{color:#0077b6;margin-bottom:10px;}
+.login-box p{color:#023e8a;font-size:14px;margin-bottom:25px;}
+.input-group{position:relative;margin-bottom:20px;}
+.input-group i{position:absolute;top:50%;left:15px;transform:translateY(-50%);color:#0077b6;font-size:16px;}
+.input-group input{width:100%;padding:12px 15px 12px 40px;border:2px solid #0077b6;border-radius:10px;font-size:14px;outline:none;transition:0.3s;}
+.input-group input:focus{border-color:#ffe066;box-shadow:0 0 8px #ffe066;}
+.toggle-password{position:absolute;right:15px;top:50%;transform:translateY(-50%);cursor:pointer;color:#0077b6;}
+button{width:100%;padding:12px;background-color:#0077b6;color:white;border:none;border-radius:10px;font-size:16px;cursor:pointer;transition:0.3s;}
+button:hover{background-color:#023e8a;transform:translateY(-2px);}
+#loginMessage{margin-top:15px;font-size:14px;font-weight:bold;color:red;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-20px);}to{opacity:1;transform:translateY(0);}}
+
+/* HEADER */
+header{background-color:#0077b6;color:white;padding:15px 20px;display:flex;justify-content:space-between;align-items:center;}
+.header-container h1{margin:0;font-size:24px;}
+.header-container button{background-color:#ffe066;color:#0077b6;border:none;border-radius:8px;padding:8px 12px;cursor:pointer;margin-left:10px;transition:0.3s;}
+.header-container button:hover{background-color:#ffd633;}
+
+/* PRODUCTOS */
+.products-wrapper{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;padding:20px;}
+.product-card{background-color:#ffffffcc;border-radius:15px;padding:15px;text-align:center;box-shadow:0 5px 15px rgba(0,0,0,0.2);}
+.product-card img{width:100%;height:150px;object-fit:contain;border-radius:10px;}
+.product-card h3{color:#0077b6;}
+.product-card p{font-size:14px;color:#023e8a;}
+.product-card input{width:50px;margin-top:5px;padding:5px;border-radius:5px;border:1px solid #0077b6;}
+.product-card button{margin-top:10px;background-color:#0077b6;color:white;padding:10px 15px;border:none;border-radius:10px;cursor:pointer;}
+.product-card button:hover{background-color:#023e8a;}
+
+/* MODAL CARRITO */
+.cart-modal{display:none;position:fixed;z-index:999;left:0;top:0;width:100%;height:100%;overflow:auto;background-color:rgba(0,0,0,0.5);}
+.cart-content{background-color:#fff;margin:10% auto;padding:20px;border-radius:15px;width:90%;max-width:500px;}
+.close-cart{float:right;font-size:28px;cursor:pointer;}
+.cart-item{display:flex;justify-content:space-between;margin-bottom:10px;}
+.cart-item button{background-color:#ff4d4d;border:none;padding:4px 8px;border-radius:5px;color:white;cursor:pointer;}

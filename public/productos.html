@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Productos - Tienda Osiris</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+<header>
+    <div class="header-container">
+        <h1>Tienda Online Osiris</h1>
+        <button id="btnCarrito"><i class="fas fa-shopping-cart"></i> Carrito (<span id="cartCount">0</span>)</button>
+        <button id="btnLogout">Cerrar sesión</button>
+    </div>
+</header>
+
+<main class="products-wrapper" id="productsContainer">
+    <!-- Productos se cargarán dinámicamente -->
+</main>
+
+<!-- Modal Carrito -->
+<div id="cartModal" class="cart-modal">
+    <div class="cart-content">
+        <span class="close-cart">&times;</span>
+        <h2>Mi Carrito</h2>
+        <div id="cartItems"></div>
+        <p>Total: $<span id="cartTotal">0.00</span></p>
+    </div>
+</div>
+
+<script>
+// Verificar login
+const usuarioId = localStorage.getItem('usuario_id');
+if(!usuarioId) window.location.href='index.html';
+
+const productsContainer = document.getElementById('productsContainer');
+const cartModal = document.getElementById('cartModal');
+const cartItemsDiv = document.getElementById('cartItems');
+const cartTotalSpan = document.getElementById('cartTotal');
+const cartCountSpan = document.getElementById('cartCount');
+
+document.getElementById('btnCarrito').addEventListener('click',()=>{
+    cartModal.style.display='block';
+    loadCart();
+});
+
+document.querySelector('.close-cart').addEventListener('click',()=>{
+    cartModal.style.display='none';
+});
+
+document.getElementById('btnLogout').addEventListener('click',()=>{
+    localStorage.removeItem('usuario_id');
+    window.location.href='index.html';
+});
+
+// Lista de productos con sus imágenes directamente
+const productos = [
+    {id:1, nombre:"Laptop HP", precio:650.50, imagen:"laptop_hp.png"},
+    {id:2, nombre:"Smartphone Samsung", precio:350.00, imagen:"samsung.png"},
+    {id:3, nombre:"Camisa Azul", precio:15.99, imagen:"camiseta_adulto_azul.png"},
+    {id:4, nombre:"Sartén Antiadherente", precio:22.90, imagen:"sarten.png"},
+    {id:5, nombre:"Muñeca Barbie", precio:18.50, imagen:"muñeca_barbie.png"}
+];
+
+// Cargar productos en la página
+function loadProducts(){
+    productsContainer.innerHTML='';
+    productos.forEach(p=>{
+        const card = document.createElement('div');
+        card.classList.add('product-card');
+        card.innerHTML=`
+            <img src="images/${p.imagen}" alt="${p.nombre}">
+            <h3>${p.nombre}</h3>
+            <p>$${p.precio.toFixed(2)}</p>
+            <input type="number" min="1" value="1" id="qty-${p.id}">
+            <button onclick="addToCart(${p.id})">Agregar al carrito</button>
+        `;
+        productsContainer.appendChild(card);
+    });
+}
+
+// Carrito (simulado en localStorage para demo)
+let carrito = JSON.parse(localStorage.getItem('carrito')) || [];
+
+function addToCart(productId){
+    const qty = parseInt(document.getElementById(`qty-${productId}`).value);
+    const producto = productos.find(p=>p.id===productId);
+    const existing = carrito.find(i=>i.id===productId);
+    if(existing){
+        existing.cantidad += qty;
+    } else {
+        carrito.push({...producto, cantidad: qty});
+    }
+    localStorage.setItem('carrito', JSON.stringify(carrito));
+    alert('Producto agregado al carrito');
+    loadCart();
+}
+
+function loadCart(){
+    cartItemsDiv.innerHTML='';
+    let total=0;
+    carrito.forEach(item=>{
+        total += item.precio*item.cantidad;
+        const div = document.createElement('div');
+        div.classList.add('cart-item');
+        div.innerHTML=`
+            ${item.nombre} x ${item.cantidad} - $${(item.precio*item.cantidad).toFixed(2)}
+            <button onclick="removeCart(${item.id})"><i class="fas fa-trash"></i></button>
+        `;
+        cartItemsDiv.appendChild(div);
+    });
+    cartTotalSpan.textContent = total.toFixed(2);
+    cartCountSpan.textContent = carrito.length;
+}
+
+function removeCart(productId){
+    carrito = carrito.filter(i=>i.id!==productId);
+    localStorage.setItem('carrito', JSON.stringify(carrito));
+    loadCart();
+}
+
+// Inicializar
+loadProducts();
+loadCart();
+</script>
+
+</body>
+</html>
